@@ -26,3 +26,6 @@ LevelDB Authors: Sanjay Ghemawat (sanjay@google.com) and Jeff Dean (jeff@google.
   * Custom comparator support (experimental).
   * ARM, x86, and x64 architecture support.
 
+# Further reading
+
+  * [Getting Started](https://github.com/maxpert/LevelDBWinRT/wiki/Getting-Started)
