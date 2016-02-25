@@ -5,7 +5,15 @@
  This document gives you a brief overview for getting started with LevelDB in UWP application using the LevelDBWinRT.
  
 ## Installing
- You can install the extension by going [visual studio extensions site](https://visualstudiogallery.msdn.microsoft.com/4466a14f-49d7-4440-91e0-dd82d29d683a) or in visual studio go to *tool > extensions and updates* and search for LevelDBWinRT under online tab. Once installed you can easily add reference to your UWP or Windows 8.1 project by adding project reference. Simply right click on your project references and click add reference. Under reference manager dialog select Extensions and select the LevelDB extension.
+ You can install the extension by going [visual studio extensions site](https://visualstudiogallery.msdn.microsoft.com/4466a14f-49d7-4440-91e0-dd82d29d683a) or in visual studio go to *tool > extensions and updates*.
+![](https://dl.dropboxusercontent.com/u/1708905/winrt/Extensions%20menu.png)
+
+ Search for LevelDBWinRT under online tab. 
+![](https://dl.dropboxusercontent.com/u/1708905/winrt/Add%20reference.png)
+
+Once installed you can easily add reference to your UWP or Windows 8.1 project by adding project reference. Simply right click on your project references and click add reference. Under reference manager dialog select Extensions and select the LevelDB extension.
+
+![](https://dl.dropboxusercontent.com/u/1708905/winrt/Add%20reference.png)
 
 ### Creating Database
  Creating and opening database is really simple. Everything lives under LevelDBWinRT namespace, import the namespace first by ```using LevelDBWinRT```. Each database corresponds to a file, creating a database means creating a LevelDB file. The primary class for manipulating a database is LevelDBWinRT.DB. The constructor takes two parameters first one is options to create database, the second one is the file path. Example:
@@ -89,3 +97,6 @@ using(var writeBatch = new WriteBatch())
 ### Still has more advanced stuff (iterators and snapshots)
 
 There is more than meets the eyes. LevelDB has snapshots and iterators that provide read-only views to entire database. Checkout detailed documentation to digg further into documentation.
+
+### Download Sample
+[Download Sample Project](https://dl.dropboxusercontent.com/u/1708905/winrt/BasicExample.zip) to try out working example.
