@@ -6,9 +6,11 @@
  
 ## Installing
  You can install the extension by going [visual studio extensions site](https://visualstudiogallery.msdn.microsoft.com/4466a14f-49d7-4440-91e0-dd82d29d683a) or in visual studio go to *tool > extensions and updates*.
+
 ![](https://dl.dropboxusercontent.com/u/1708905/winrt/Extensions%20menu.png)
 
  Search for LevelDBWinRT under online tab. 
+
 ![](https://dl.dropboxusercontent.com/u/1708905/winrt/Add%20reference.png)
 
 Once installed you can easily add reference to your UWP or Windows 8.1 project by adding project reference. Simply right click on your project references and click add reference. Under reference manager dialog select Extensions and select the LevelDB extension.
