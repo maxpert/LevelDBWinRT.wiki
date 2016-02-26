@@ -1,6 +1,6 @@
 # Introduction
 
- LevelDBWinRT is a Windows Runtime component which enables you to use LevelDB in you Windows 8.1, Windows Phone 8.1, and Windows 10 Universal Platform (UWP). It's designed to replicate the LevelDB API as close as possible giving developer full control over core LevelDB. For those who don't know what LevelDB is, it's a fast key-value storage library written at Google that provides an ordered mapping from string keys to string values.
+ LevelDBWinRT is a Windows Runtime component which enables you to use LevelDB in you Windows 8.1, Windows Phone 8.1, and Windows 10 Universal Platform (UWP). It's designed to replicate the LevelDB API *as close as possible* giving developer full control over core LevelDB. For those who don't know what LevelDB is, it's a fast key-value storage library written at Google that provides an ordered mapping from string keys to string values.
  
  This document gives you a brief overview for getting started with LevelDB in UWP application using the LevelDBWinRT.
  
@@ -18,33 +18,31 @@ Once installed you can easily add reference to your UWP or Windows 8.1 project b
 ![](https://dl.dropboxusercontent.com/u/1708905/winrt/Add%20reference.png)
 
 ### Creating Database
- Creating and opening database is really simple. Everything lives under LevelDBWinRT namespace, import the namespace first by ```using LevelDBWinRT```. Each database corresponds to a file, creating a database means creating a LevelDB file. The primary class for manipulating a database is LevelDBWinRT.DB. The constructor takes two parameters first one is options to create database, the second one is the file path. Example:
+ Creating and opening database is really simple. Everything lives under LevelDBWinRT namespace, import the namespace first by ```using LevelDBWinRT```. Each database corresponds to few files (imagine it unique file for now), creating a database means creating set of LevelDB storage files. The primary class for manipulating a database is ```LevelDBWinRT.DB```. The constructor takes two parameters first one is options to create database, the second one is the file path. Example:
 
 ```c#
  var db = new DB(new Options { CreateIfMissing = true }, "foo.db");
 ```
 
- This creates database file ```foo.db``` under ```ApplicationData.Current.LocalFolder.Path```, if you don't specify full path to the file (i.e. it doesn't start with X:\ where X is drive letter) the default folder is assumed to be ```ApplicationData.Current.LocalFolder.Path```. The operation will fail if you don't have access on the folder or your path does not exist. In case of failure a ```COMException``` is thrown with captured error code and error message. 
- If you want to only open database if it exists and fail otherwise remove ```CreateIfMissing``` option. Under the hood CreateIfMissing is hooked up to leveldb::Options object (Almost all options are available for your disposal and they are pretty powerful). We will keep it simple for now most of default options are already tuned for a good balance.
+ This creates database ```foo.db``` under ```ApplicationData.Current.LocalFolder.Path```, if you don't specify full path to the file (i.e. it doesn't start with X:\ where X is drive letter) the default folder is assumed to be ```ApplicationData.Current.LocalFolder.Path```. The operation will fail if you don't have access on the folder or your path does not exist. In case of failure a ```COMException``` is thrown with captured error code and error message. 
+ If you want to only open database if it exists and fail otherwise remove ```CreateIfMissing``` option. Under the hood ```CreateIfMissing``` is hooked up to ```leveldb::Options.create_if_missing object```; you will see almost all ```leveldb::Options``` properties existing in ```LevelDBWinRT.Options``` (with some additional options). We will keep it simple for now; most of default options are by default tuned for a good balance.
  
 ### Disposing a database
- The DB class is disposable. So calling ```Dispose()``` will actually deletes the underlaying leveldb object, which in turn properly releases memory and closes any opened handles to the files. So once you are done using a database be sure to dispose it off. 
+ The DB class is disposable. So calling ```Dispose()``` actually deletes the underlaying LevelDB object, which in turn properly releases non-managed memory, and closes any opened handles to the files. So once you are done using a database be sure to dispose it off. 
  
 ```c#
  db.Dispose();
 ```
  
- Not disposing the database object and loosing reference to the object leaves it upto GC which may have undesired results, so be sure to dispose your objects properly.
- 
 ### Adding, and removing entries
 
- Once database has been opened one can easily add and remove entries to it. To add or remove anything from LevelDB you need to provide slices. A key slice and a value slice, slices are nothing but a wrapper around byte array in LevelDB terms. ```LevelDBWinRT.Slice``` is the class you can use to create slices from ```byte[]``` or ```string```. Although ```byte[]``` is enough for generating any type of slice, ```string``` overloads have been provided keeping too frequent usage in mind. Inserting a key-value pair "foo" -> "bar" is as simple as:
+ Once database has been opened one can easily add and remove entries to it. To add or remove anything from LevelDB you need to provide slices. A key slice and a value slice, slices are nothing but a wrapper around byte array in LevelDB. ```LevelDBWinRT.Slice``` is the class you can use to create slices from ```byte[]``` or ```string```. Although ```byte[]``` is enough for generating any type of slice, ```string``` overloads have been provided keeping too frequent usage in mind. Inserting a key-value pair "foo" -> "bar" is as simple as:
  
 ```c#
  db.Put(new WriteOptions(), Slice.FromString("foo"), Slice.FromString("bar"));
 ```
  
- You can use WriteOptions to control if you want to Sync changes to disc right away or not. Delete has similar API, deleting "foo" is as simple as:
+ You can use ```WriteOptions``` to control if you want to Sync changes to disc right away or not. Delete has similar API, deleting "foo" is as simple as:
  
 ```c#
  db.Delete(new WriteOptions(), Slice.FromString("foo"));
@@ -58,7 +56,7 @@ Once installed you can easily add reference to your UWP or Windows 8.1 project b
  
 ### Bytes and slices
  
-  By now you can see Slices are integral part of LevelDB and bytes are fundamental part of slice. One of the design choices made here is to only provide two methods to create a Slice ```Slice.FromString``` and ```Slice.FromByteArray```. ```Slice.FromString``` for being too common, and ```Slice.FromByteArray``` to support vitally anything. Reverse methods are also available ```ToByteArray``` and ```AsString``` to convert values back. You can use ```BitConverter``` and any sort of object serializers to convert your complex objects to ```byte[]```, LevelDB just stays out of your way and lets you take care of serailization business. 
+  By now you can see Slices are integral part of LevelDB and bytes are fundamental part of slice. One of the design choices made here is to only provide two methods to create a Slice ```Slice.FromString``` and ```Slice.FromByteArray```. ```Slice.FromString``` for being too common, and ```Slice.FromByteArray``` to support vitally anything. Reverse methods are also available ```ToByteArray``` and ```AsString``` to convert values back. You can use ```BitConverter``` and any sort of object serializers to convert your complex objects to ```byte[]```, LevelDB just stays out of your way and lets you take care of serialization business. 
 
 ### Reading the values
 
@@ -73,7 +71,7 @@ string sliceValue = slice.AsString(); // "bar"
 
 ### Batch Writes
 
- Just like any good database LevelDB provides options to do batch inserts and deletes in a single write operation (Atomic). A write batch can be created by ```WriteBatch``` class provided by LevelDB. You can create and commit a batch like following:
+ Just like any good database LevelDB provides options to do batch inserts and deletes in a single write operation (Atomic). A write batch can be created by ```WriteBatch``` class provided by LevelDB. You can create and commit a batch as following:
 
 ```c#
 using (var batch = new WriteBatch())
