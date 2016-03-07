@@ -84,6 +84,7 @@ using(var writeBatch = new WriteBatch())
 	{
 	   writeBatch.Put(Slice.FromString("Key"+i), Slice.FromByteArray(BitConverter.GetBytes(i)));
 	}
+        db.Write(new WriteOptions { Sync = true }, writeBatch);
 }
 ```
 
