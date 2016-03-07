@@ -5,17 +5,10 @@
  This document gives you a brief overview for getting started with LevelDB in UWP application using the LevelDBWinRT.
  
 ## Installing
- You can install the extension by going [visual studio extensions site](https://visualstudiogallery.msdn.microsoft.com/4466a14f-49d7-4440-91e0-dd82d29d683a) or in visual studio go to *tool > extensions and updates*.
 
-![](https://dl.dropboxusercontent.com/u/1708905/winrt/Extensions%20menu.png)
+ Install the NuGet package (available on nuget.org) from https://www.nuget.org/packages/LevelDB.UWP. 
 
- Search for LevelDBWinRT under online tab. 
-
-![](https://dl.dropboxusercontent.com/u/1708905/winrt/LevelDB%20install%20dialog.png)
-
-Once installed you can easily add reference to your UWP or Windows 8.1 project by adding project reference. Simply right click on your project references and click add reference. Under reference manager dialog select Extensions and select the LevelDB extension.
-
-![](https://dl.dropboxusercontent.com/u/1708905/winrt/Add%20reference.png)
+> Make sure you choose x86, x64, or ARM once you install the package. ``Any CPU`` configuration won't work.
 
 ### Creating Database
  Creating and opening database is really simple. Everything lives under LevelDBWinRT namespace, import the namespace first by ```using LevelDBWinRT```. Each database corresponds to few files (imagine it unique file for now), creating a database means creating set of LevelDB storage files. The primary class for manipulating a database is ```LevelDBWinRT.DB```. The constructor takes two parameters first one is options to create database, the second one is the file path. Example:
@@ -56,7 +49,7 @@ Once installed you can easily add reference to your UWP or Windows 8.1 project b
  
 ### Bytes and slices
  
-  By now you can see Slices are integral part of LevelDB and bytes are fundamental part of slice. One of the design choices made here is to only provide two methods to create a Slice ```Slice.FromString``` and ```Slice.FromByteArray```. ```Slice.FromString``` for being too common, and ```Slice.FromByteArray``` to support vitally anything. Reverse methods are also available ```ToByteArray``` and ```AsString``` to convert values back. You can use ```BitConverter``` and any sort of object serializers to convert your complex objects to ```byte[]```, LevelDB just stays out of your way and lets you take care of serialization business. 
+  By now you can see Slices are integral part of LevelDB and bytes are fundamental part of slice. One of the design choices made here is to only provide two methods to create a Slice ```Slice.FromString``` and ```Slice.FromByteArray```. ```Slice.FromString``` for being too common, and ```Slice.FromByteArray``` to support vitally anything. Reverse methods are also available ```ToByteArray``` and ```AsString``` (in spirit of sticking close to C# from v1.18+ this method has been renamed to ``ToString``) to convert values back. You can use ```BitConverter``` and any sort of object serializers to convert your complex objects to ```byte[]```, LevelDB just stays out of your way and lets you take care of serialization business. 
 
 ### Reading the values
 
