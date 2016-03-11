@@ -24,4 +24,14 @@ using (var itr = db.NewIterator(new ReadOptions()))
 }
 ```
 
+Iterators can be over a snapshot:
+
+```c#
+using (var snapshot = db.NewSnapshot())
+using (var itr = db.NewIterator(new ReadOptions({ Snapshot = snapshot })))
+{
+  // use itr
+}
+```
+
 An iterator can iterate in reverse order as well ?(``Prev()`` method) but that is usually slower than forward iteration, so it's highly recommended avoid it as much as possible.
