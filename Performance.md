@@ -35,7 +35,7 @@ Given above rules and assumptions here are the benchmark results:
 Results are mind boggling! LevelDB takes only fraction of IO and time compared to other stores. Results given above are just for 500 entries, as you increase number of entries the performance gap increases even more. Checkout results for 1000 entries:
 
 *   [Read 1000 entries](images/read_rand_1000.png)
-*   [Delete 1000 entries](images/delete_rand_1000.png)
+*   [Delete 1000 entries](images/write_rand_1000.png)
 
 # Conclusion
 
