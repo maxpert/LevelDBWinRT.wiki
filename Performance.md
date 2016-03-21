@@ -39,4 +39,4 @@ Results are mind boggling! LevelDB takes only fraction of IO and time compared t
 
 # Conclusion
 
-I would be adding stores and more comparison scenarios to current benchmarks. In the mean time feel free to contribute comment and try out LevelDB for UWP. For more detailed documentation checkout the [official project Wiki](https://github.com/maxpert/LevelDBWinRT/wiki).
+LevelDB out performs most of Key-Value stores out there. Due to it's modern LSM implementation it's an ideal choice for applications doing intensive reads/writes.   
