@@ -11,7 +11,7 @@ LevelDB Authors: Sanjay Ghemawat (sanjay@google.com) and Jeff Dean (jeff@google.
 
 # Where to download?
 
- You can download the extension from nuget [LevelDB.UWP](https://www.nuget.org/packages/LevelDB.UWP/1.0.7). Or by simply doing ```Install-Package LevelDB.UWP```
+ You can download the extension from nuget [LevelDB.UWP](https://www.nuget.org/packages/LevelDB.UWP). Or by simply doing ```Install-Package LevelDB.UWP```
 
 # Features
   * Keys and values can be arbitrary byte arrays (Slice.FromArray)
@@ -27,4 +27,6 @@ LevelDB Authors: Sanjay Ghemawat (sanjay@google.com) and Jeff Dean (jeff@google.
 
 # Further reading
 
-  * [Getting Started](https://github.com/maxpert/LevelDBWinRT/wiki/Getting-Started)
+  * [Getting Started](01.-Getting-Started)
+  * [Iterators and Snapshots](02.-Snapshots-and-Iterators-for-n00bs)
+  * [Performance and Comparison](Performance-And-Comparison)
