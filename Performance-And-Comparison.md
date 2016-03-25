@@ -1,3 +1,7 @@
+# Disclaimer
+
+ This article in no way suggests you to dump SQLite or any other database and start using LevelDB. The sole intent of this article is to compare other production ready databases to LevelDB UWP port.
+ 
 # The setup
 
 LevelDB is blazing fast compared to any other storage solutions available on UWP. It's not just a claim; [here is a sample application](samples/RssBenchmark.zip) try it yourself. I compared it with almost all famous free solutions out there, list includes:
