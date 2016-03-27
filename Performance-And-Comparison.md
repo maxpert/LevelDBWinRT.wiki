@@ -1,6 +1,12 @@
 # Disclaimer
 
- This article in no way suggests you to dump SQLite or any other database and start using LevelDB. The sole intent of this article is to compare other production ready databases to LevelDB UWP port.
+ This article in no way suggests you to dump SQLite or any other database and start using LevelDB. The sole intent of this article is to compare other production ready databases to LevelDB UWP port. Following assumptions (covers 90% of the apps) were taken while benchmarks were being performed:
+
+ * Mobile apps don't store a lot of data (1K - 15K tuples are usually enough).
+ * Applications are usually single process (LevelDB has no multi-process support).
+ * Data tuple has been approximated to 4KB - 7KB per entry which is a decent size for a normal twitter entry. It's not perfectly random but it doesn't give LevelDB any advantage over others.
+ * No compression was used on LevelDB to make sure everyone writes same amount of data.
+ * Each entry written from LevelDB is synced to disk before it returns true. So nothing is in memory when a write takes place!
  
 # The setup
 
